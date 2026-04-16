@@ -1,0 +1,73 @@
+@import "tailwindcss";
+
+@theme {
+  --color-cocoa: #1A0F0A;
+  --color-cocoa-light: #2D1B13;
+  --color-velvet: #0A0706;
+  --color-cream: #F5F2ED;
+  --color-gold: #C5A059;
+  --color-ruby: #8B0000;
+  
+  --font-display: "Georgia", serif;
+  --font-sans: "Helvetica Neue", Arial, sans-serif;
+  
+  --shadow-lux: 0 20px 40px rgba(0, 0, 0, 0.4);
+}
+
+@layer base {
+  body {
+    @apply bg-velvet text-cream font-sans antialiased;
+    background-image: 
+      radial-gradient(circle at 70% 20%, #2D1B13 0%, transparent 40%),
+      radial-gradient(circle at 10% 80%, #1A0F0A 0%, transparent 50%);
+    background-attachment: fixed;
+  }
+}
+
+@layer utilities {
+  .text-gradient-gold {
+    background: linear-gradient(to right, #F5F2ED, #C5A059);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+  
+  .text-shadow-gold {
+    text-shadow: 0 0 10px rgba(197, 160, 89, 0.5);
+  }
+  
+  .glass-morphism {
+    @apply backdrop-blur-md border;
+    background: rgba(26, 15, 10, 0.8);
+    border-color: rgba(197, 160, 89, 0.2);
+  }
+  
+  .gloss-reflection {
+    position: relative;
+    overflow: hidden;
+  }
+  
+  .gloss-reflection::after {
+    content: "";
+    position: absolute;
+    top: -50%;
+    left: -50%;
+    width: 200%;
+    height: 200%;
+    background: linear-gradient(
+      45deg,
+      transparent 0%,
+      rgba(255, 255, 255, 0.1) 45%,
+      rgba(255, 255, 255, 0.3) 50%,
+      rgba(255, 255, 255, 0.1) 55%,
+      transparent 100%
+    );
+    transform: rotate(25deg) translateX(-100%);
+    transition: transform 0.6s ease;
+  }
+  
+  .gloss-reflection:hover::after {
+    transform: rotate(25deg) translateX(100%);
+  }
+}
+
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400..900;1,400..900&family=Inter:wght@300;400;500;600&display=swap');
